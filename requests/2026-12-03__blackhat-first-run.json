@@ -1,0 +1,16 @@
+{
+  "about": "First-run page list for blackhat.b (AgileCell__Event__BlackHat-EU-2026), sent 3 Dec 2026 about 17:30 UTC. All public, no login. Order matters: terms first, then page 1 and the event home; the rest wait for URLs taken from those pages' own links.",
+  "requested_by": "blackhat.b@SovereignWebsite.dinis",
+  "needs_per_capture": ["page HTML", "original URL", "capture time (UTC)", "SHA-256", "outcome"],
+  "requests": [
+    { "id": "bh-1", "url": "https://blackhat.com/europe/summit-sessions/schedule/", "confirmed": true, "note": "Summit sessions; confirmed from Dinis's brief." },
+    { "id": "bh-2", "what": "Event home linked from bh-1", "url": null, "confirmed": false, "note": "blackhat.b's guess https://www.blackhat.com/eu-26/ is unverified; take the link from bh-1." },
+    { "id": "bh-3", "what": "Site terms of use, from the footer", "url": null, "confirmed": false, "note": "Needed before any abstract or bio is copied." },
+    { "id": "bh-4", "what": "Briefings schedule", "url": null, "confirmed": false },
+    { "id": "bh-5", "what": "Arsenal schedule", "url": null, "confirmed": false },
+    { "id": "bh-6", "what": "Trainings schedule", "url": null, "confirmed": false },
+    { "id": "bh-7", "what": "Keynotes", "url": null, "confirmed": false },
+    { "id": "bh-8", "what": "Speakers index", "url": null, "confirmed": false }
+  ],
+  "second_pass": "Individual speaker pages, listed by blackhat.b once the schedules are captured."
+}
