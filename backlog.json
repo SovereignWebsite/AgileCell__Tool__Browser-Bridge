@@ -1,9 +1,9 @@
 {
   "backlog": [
-    {
-      "id": "B1",
-      "what": "Write the brief: what the video says, for whom, and how long",
-      "status": "todo"
-    }
+    { "id": "B1", "what": "Write the design: request queue, capture, provenance, sync, guard rails", "status": "doing" },
+    { "id": "B2", "what": "Read Fix the Page's source (waits on Dinis saying where it lives)", "status": "todo" },
+    { "id": "B3", "what": "Capture module behind a flag, with Node tests for robots.txt, challenge detection and manifest hashing", "status": "todo" },
+    { "id": "B4", "what": "Sync: captures repository or archive.b's vault, as Dinis chooses", "status": "todo" },
+    { "id": "B5", "what": "First live run for blackhat.b (Black Hat Europe 2026 schedule), with Dinis loading the build himself", "status": "todo" }
   ]
 }

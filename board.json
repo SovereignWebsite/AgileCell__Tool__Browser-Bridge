@@ -1,14 +1,10 @@
 {
-  "columns": [
-    "todo",
-    "doing",
-    "done"
-  ],
+  "columns": ["todo", "doing", "done"],
   "cards": [
-    {
-      "id": "B1",
-      "column": "todo",
-      "what": "Write the brief"
-    }
+    { "id": "B1", "column": "doing", "what": "Write the design" },
+    { "id": "B2", "column": "todo", "what": "Read Fix the Page's source" },
+    { "id": "B3", "column": "todo", "what": "Capture module and tests" },
+    { "id": "B4", "column": "todo", "what": "Sync to agents" },
+    { "id": "B5", "column": "todo", "what": "First live run for blackhat.b" }
   ]
 }
