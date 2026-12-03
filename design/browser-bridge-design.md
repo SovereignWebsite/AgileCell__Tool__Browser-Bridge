@@ -44,7 +44,7 @@ Rules on requests:
 
 ## 4. Capture and provenance (requirement 5)
 
-Each capture is two files: the body and a manifest.
+Each capture is two files: the body, as the raw bytes received (unmodified, so archive.b can re-hash; for the Wayback Machine the id_ capture), and a manifest. Field names follow archive.b's provenance record where they overlap; archive.b fills source_licence and terms_read_date itself.
 
 ```json
 {
@@ -59,7 +59,7 @@ Each capture is two files: the body and a manifest.
   "bytes": 183442,
   "robots_txt": { "checked_at": "2026-12-03T14:21:05Z", "allowed": true },
   "outcome": "captured",
-  "extension": "Fix the Page <version>",
+  "fetcher_version": "Fix the Page <version>",
   "captured_by": "Dinis Cruz's browser"
 }
 ```
@@ -72,7 +72,7 @@ For Wayback captures, `original_url` is the page that was archived and `archive_
 
 - **Off by default.** Capture runs only while Chrome is open, the extension is on, and Dinis has pressed Start in the popup. A Stop button halts at once; the queue stays.
 - **Visible.** The popup lists pending, current and done requests. Each fetch is shown as it happens.
-- **One at a time, slowly.** One request in flight. A minimum gap between requests (proposal: 20 seconds, longer per site if the site asks via `Crawl-delay`). Any 429 pauses that site for an hour.
+- **One at a time, slowly.** One request in flight; never under 3 seconds between requests to the Internet Archive (archive.b's partner rule). A minimum gap between requests (proposal: 20 seconds, longer per site if the site asks via `Crawl-delay`). Any 429 pauses that site for an hour.
 - **robots.txt honoured.** The extension reads robots.txt for the site (cached for a day) and refuses disallowed paths, recording `refused_robots`.
 - **Per-site permission, as Chrome does.** Use Chrome's `optional_host_permissions` and `chrome.permissions.request` for each site, the same model as the existing "Always on this site" option. No `<all_urls>`.
 - **No credentials.** Fetches use `credentials: "omit"`, so no cookies or session tokens are sent, and nothing behind a login is reachable by construction. Request headers are not copied into the manifest. Response `Set-Cookie` is dropped.
