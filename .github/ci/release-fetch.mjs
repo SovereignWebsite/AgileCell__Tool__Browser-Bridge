@@ -2,7 +2,7 @@
 // node .github/ci/release-fetch.mjs releases/<tag>.json <out-dir>. Each file comes from its https "url", or from an sgit
 // vault ("vault": { id, path, read_key }) with sgit-ai 0.27.0: `sgit clone <id> <dir> --read-key <key>` (run by c.productions on
 // 29 Nov 2026), which fetches the whole vault, so one clone per vault. Seeded by SovereignWebsite__IaC.
-import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, existsSync, lstatSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { basename, join } from 'node:path';
@@ -25,6 +25,9 @@ for (const f of m.files) {
     if (!existsSync(dir)) execFileSync('sgit', ['clone', v.id, dir, '--read-key', v.read_key], { stdio: ['ignore', 'inherit', 'inherit'] });
     const p = join(dir, v.path);
     if (!existsSync(p)) fail(`${name}: ${v.path} is not in vault ${v.id}`);
+    // No part of the path may be a symbolic link: it could lead to a file outside the vault.
+    let at = dir; for (const part of v.path.split('/').filter(Boolean)) { at = join(at, part); if (lstatSync(at).isSymbolicLink()) fail(`${name}: ${v.path} goes through a symbolic link`); }
+    if (!lstatSync(at).isFile()) fail(`${name}: ${v.path} is not a file`);
     buf = readFileSync(p);
   } else {
     const r = await fetch(f.url);

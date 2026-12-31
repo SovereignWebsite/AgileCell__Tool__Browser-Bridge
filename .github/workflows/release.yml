@@ -25,14 +25,17 @@ jobs:
         env:
           TAG: ${{ github.ref_name }}
         run: '[[ "$TAG" =~ ^video-v[0-9]+(-pre[0-9]*)?$ ]] || { echo "not a release tag: refused"; exit 1; }'
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: 22
       - name: sgit, for files that come from a vault
         env:
           TAG: ${{ github.ref_name }}
-        run: if grep -q '"read_key"' "releases/${TAG}.json"; then pip install -q sgit-ai==0.27.0; fi
+        run: |
+          if grep -q '"read_key"' "releases/${TAG}.json"; then pip install -q --require-hashes --only-binary=:all: -r .github/ci/sgit-requirements.txt; fi
       - name: Fetch and check the files named in the manifest
         env:
           TAG: ${{ github.ref_name }}
